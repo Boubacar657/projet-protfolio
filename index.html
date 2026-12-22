@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio futuriste de développeur web et automatisation.">
+  <title>Portfolio | Développeur futuriste</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-grid" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+      <span class="brand-icon">&lt;/&gt;</span>
+      <span>Mon <b>Portfolio</b></span>
+    </a>
+    <nav>
+      <a class="nav-link active" href="#accueil">⌂ <span>Accueil</span></a>
+      <a class="nav-link" href="#apropos">◉ <span>À propos</span></a>
+      <a class="nav-link" href="#projets">▣ <span>Projets</span></a>
+      <a class="nav-link" href="#contact">✉ <span>Contact</span></a>
+    </nav>
+    <a class="availability" href="#contact"><span class="pulse"></span> Disponible pour projets</a>
+  </header>
+
+  <main>
+    <section class="hero section" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PORTFOLIO • 2026</p>
+        <h1>Je crée le web<br>du <span class="gradient-text">futur.</span></h1>
+        <p class="hero-description" id="intro">Développeur passionné par le web, l'automatisation et les technologies innovantes.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projets">Explorer mes projets <span>↗</span></a>
+          <a class="button button-ghost" href="#contact">Me contacter</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="project-count">00</strong><span>Projets réalisés</span></div>
+          <div><strong id="skill-count">00</strong><span>Technologies</span></div>
+          <div><strong>∞</strong><span>Curiosité</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration futuriste décorative">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="core">
+          <div class="core-symbol">&lt; <span>/</span> &gt;</div>
+          <div class="core-caption">DIGITAL CREATOR</div>
+        </div>
+        <span class="floating-tag tag-top">HTML // CSS</span>
+        <span class="floating-tag tag-bottom">AUTOMATION + DevOps</span>
+        <span class="visual-dot dot-one"></span><span class="visual-dot dot-two"></span>
+      </div>
+    </section>
+
+    <section class="about-panel section" id="apropos">
+      <div class="about-text">
+        <p class="section-kicker">01 / À PROPOS</p>
+        <h2>Construire. <span class="gradient-text">Innover.</span><br>Automatiser.</h2>
+        <p id="about-description">J'aime transformer des idées en expériences web modernes, accessibles et efficaces. Je m'intéresse aussi à l'automatisation et à l'administration des systèmes.</p>
+        <div class="skill-tags" id="skill-tags"></div>
+      </div>
+      <div class="skills-side">
+        <p class="section-kicker">STACK TECHNIQUE</p>
+        <h3>Mes compétences</h3>
+        <div id="skills-list" class="skills-list"></div>
+      </div>
+    </section>
+
+    <section class="projects-section section" id="projets">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">02 / RÉALISATIONS</p>
+          <h2>Projets <span class="gradient-text">sélectionnés</span></h2>
+        </div>
+        <span class="heading-note">Une sélection de mon travail <span>↘</span></span>
+      </div>
+      <div class="project-grid" id="project-grid">
+        <p class="loading">Chargement des projets depuis data.json…</p>
+      </div>
+    </section>
+
+    <section class="contact-panel section" id="contact">
+      <div>
+        <p class="section-kicker">03 / CONTACT</p>
+        <h2>Un projet en tête ?<br><span class="gradient-text">Parlons-en.</span></h2>
+        <p id="contact-text">Je suis toujours ouvert aux nouvelles idées et collaborations.</p>
+      </div>
+      <a class="button button-primary" id="email-link" href="mailto:contact@example.com">Envoyer un message <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#accueil"><span class="brand-icon">&lt;/&gt;</span> Mon <b>Portfolio</b></a>
+    <span>© <span id="year"></span> • Conçu avec passion et quelques lignes de code.</span>
+    <a class="back-top" href="#accueil">Retour en haut ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

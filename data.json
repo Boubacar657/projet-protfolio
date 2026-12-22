@@ -1,0 +1,69 @@
+{
+  "profile": {
+    "name": "Boubacar Coulibaly",
+    "intro": "Développeur passionné par le web, l'automatisation et les technologies innovantes. Je conçois des expériences numériques modernes et utiles.",
+    "about": "J'aime transformer des idées en expériences web modernes, accessibles et efficaces. Je m'intéresse aussi à l'automatisation, à l'administration des systèmes et à la création d'outils qui simplifient le quotidien.",
+    "contactText": "Une idée, une collaboration ou un projet à construire ? Contacte-moi et donnons vie à ton prochain projet.",
+    "email": "couli78310@gmail.com"
+  },
+  "skills": [
+    { "name": "HTML & CSS", "level": 95 },
+    { "name": "JavaScript", "level": 82 },
+    { "name": "Python", "level": 78 },
+    { "name": "Ansible", "level": 75 },
+    { "name": "Jinja2", "level": 70 }
+  ],
+  "projects": [
+    {
+      "title": "Site vitrine futuriste",
+      "description": "Un site responsive au design néon, pensé pour présenter une marque ou une activité créative.",
+      "technologies": ["HTML", "CSS", "JavaScript"],
+      "symbol": "WEB",
+      "link": "https://github.com/"
+    },
+    {
+      "title": "Dashboard système",
+      "description": "Une interface de supervision synthétique pour visualiser des informations et indicateurs système.",
+      "technologies": ["HTML", "CSS", "UI"],
+      "symbol": "SYS",
+      "link": "https://github.com/"
+    },
+    {
+      "title": "Générateur Ansible",
+      "description": "Un projet d'automatisation qui utilise Python et Jinja2 pour générer des playbooks Ansible à partir de données.",
+      "technologies": ["Python", "Ansible", "Jinja2"],
+      "symbol": "AUT",
+      "link": "https://github.com/"
+    },
+    {
+      "title": "Site vitrine futuriste",
+      "description": "Un site responsive au design néon, pensé pour présenter une marque ou une activité créative.",
+      "technologies": ["HTML", "CSS", "JavaScript"],
+      "symbol": "WEB",
+      "link": "https://github.com/"
+    }
+    ,
+    {
+      "title": "Site vitrine futuriste",
+      "description": "Un site responsive au design néon, pensé pour présenter une marque ou une activité créative.",
+      "technologies": ["HTML", "CSS", "JavaScript"],
+      "symbol": "WEB",
+      "link": "https://github.com/"
+    }
+    ,
+{
+  "title": "Automatisation du déploiement Apache avec Ansible",
+  "description": "Mise en place d'une infrastructure composée d'un serveur de contrôle Ansible et de deux serveurs Ubuntu. Automatisation de l'installation, de la configuration et du démarrage du service Apache à l'aide de playbooks.",
+  "technologies": [
+    "Ubuntu",
+    "Ansible",
+    "YAML",
+    "SSH",
+    "Apache"
+  ],
+  "symbol": "DEVOPS",
+  "link": "https://github.com/"
+}
+
+  ]
+}
