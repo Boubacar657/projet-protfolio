@@ -1,9 +1,8 @@
 {
   "profile": {
-    "name": "Boubacar Coulibaly",
-    "intro": "Développeur passionné par le web, l'automatisation et les technologies innovantes. Je conçois des expériences numériques modernes et utiles.",
-    "about": "J'aime transformer des idées en expériences web modernes, accessibles et efficaces. Je m'intéresse aussi à l'automatisation, à l'administration des systèmes et à la création d'outils qui simplifient le quotidien.",
-    "contactText": "Une idée, une collaboration ou un projet à construire ? Contacte-moi et donnons vie à ton prochain projet.",
+    "intro": "Administrateur Systèmes, Réseaux et DevOps, passionné par les infrastructures informatiques, l'automatisation et les technologies innovantes. Je m'intéresse à la conception, à l'administration et à l'amélioration des environnements informatiques modernes.",
+    "about": "Je suis Boubacar Coulibaly, Administrateur Systèmes, Réseaux et DevOps. Je développe mes compétences dans l'administration des environnements Linux et Windows, la gestion des réseaux, la virtualisation, le Cloud Computing, la cybersécurité et l'automatisation des opérations informatiques. À travers mes projets, je mets en pratique mes connaissances et je cherche continuellement à progresser dans les technologies de l'infrastructure et du DevOps.",
+    "contactText": "Vous êtes une entreprise, un recruteur ou un professionnel et souhaitez échanger autour d'un projet informatique, d'une collaboration ou d'une opportunité professionnelle ? Je serai ravi d'échanger avec vous.",
     "email": "couli78310@gmail.com"
   },
   "skills": [
