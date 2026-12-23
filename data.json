@@ -1,69 +1,47 @@
 {
   "profile": {
     "name": "Boubacar Coulibaly",
-    "intro": "Administrateur Systèmes, Réseaux et DevOps, passionné par les infrastructures informatiques, l'automatisation et les technologies innovantes. Je m'intéresse à la conception, à l'administration et à l'amélioration des environnements informatiques modernes.",
-    "about": "Je suis Boubacar Coulibaly, Administrateur Systèmes, Réseaux et DevOps. Je développe mes compétences dans l'administration des environnements Linux et Windows, la gestion des réseaux, la virtualisation, le Cloud Computing, la cybersécurité et l'automatisation des opérations informatiques. À travers mes projets, je mets en pratique mes connaissances et je cherche continuellement à progresser dans les technologies de l'infrastructure et du DevOps.",
-    "contactText": "Vous êtes une entreprise, un recruteur ou un professionnel et souhaitez échanger autour d'un projet informatique, d'une collaboration ou d'une opportunité professionnelle ? Je serai ravi d'échanger avec vous.",
-    "email": "couli78310@gmail.com"
+    "email": "c.boubacar@devops.com",
+    "phone": "07-53-94-41-21",
+    "intro": "Administrateur Systèmes, Réseaux et DevOps, passionné par les infrastructures informatiques, l'assistance aux utilisateurs et l'automatisation."
   },
-  "skills": [
-    { "name": "HTML & CSS", "level": 95 },
-    { "name": "JavaScript", "level": 82 },
-    { "name": "Python", "level": 78 },
-    { "name": "Ansible", "level": 75 },
-    { "name": "Jinja2", "level": 70 }
-  ],
   "projects": [
     {
-      "title": "Site vitrine futuriste",
-      "description": "Un site responsive au design néon, pensé pour présenter une marque ou une activité créative.",
-      "technologies": ["HTML", "CSS", "JavaScript"],
+      "title": "Déploiement d'un site web avec Ansible",
+      "description": "Automatisation de l'installation et de la configuration de Nginx sur deux serveurs Ubuntu depuis un nœud de contrôle Ansible, avec copie des fichiers et vérification du service.",
+      "technologies": [
+        "Ansible",
+        "Ubuntu",
+        "Nginx",
+        "SSH",
+        "YAML"
+      ],
+      "symbol": "ANSIBLE",
+      "link": "https://github.com/Boubacar657/projet-protfolio"
+    },
+    {
+      "title": "Portfolio web responsive",
+      "description": "Conception et déploiement d'une interface web responsive pour présenter un profil, des compétences, des réalisations et des services informatiques.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "JSON"
+      ],
       "symbol": "WEB",
-      "link": "https://github.com/"
+      "link": "https://github.com/Boubacar657/projet-protfolio"
     },
     {
-      "title": "Dashboard système",
-      "description": "Une interface de supervision synthétique pour visualiser des informations et indicateurs système.",
-      "technologies": ["HTML", "CSS", "UI"],
-      "symbol": "SYS",
-      "link": "https://github.com/"
-    },
-    {
-      "title": "Générateur Ansible",
-      "description": "Un projet d'automatisation qui utilise Python et Jinja2 pour générer des playbooks Ansible à partir de données.",
-      "technologies": ["Python", "Ansible", "Jinja2"],
-      "symbol": "AUT",
-      "link": "https://github.com/"
-    },
-    {
-      "title": "Site vitrine futuriste",
-      "description": "Un site responsive au design néon, pensé pour présenter une marque ou une activité créative.",
-      "technologies": ["HTML", "CSS", "JavaScript"],
-      "symbol": "WEB",
-      "link": "https://github.com/"
+      "title": "Travaux pratiques DevOps",
+      "description": "Travaux pratiques autour de Git, Terraform, Ansible et Docker pour comprendre le versionnement, l'infrastructure as code et le déploiement reproductible.",
+      "technologies": [
+        "Git",
+        "Terraform",
+        "Ansible",
+        "Docker"
+      ],
+      "symbol": "DEVOPS",
+      "link": "https://github.com/Boubacar657/projet-protfolio"
     }
-    ,
-    {
-      "title": "Site vitrine futuriste",
-      "description": "Un site responsive au design néon, pensé pour présenter une marque ou une activité créative.",
-      "technologies": ["HTML", "CSS", "JavaScript"],
-      "symbol": "WEB",
-      "link": "https://github.com/"
-    }
-    ,
-{
-  "title": "Automatisation du déploiement Apache avec Ansible",
-  "description": "Mise en place d'une infrastructure composée d'un serveur de contrôle Ansible et de deux serveurs Ubuntu. Automatisation de l'installation, de la configuration et du démarrage du service Apache à l'aide de playbooks.",
-  "technologies": [
-    "Ubuntu",
-    "Ansible",
-    "YAML",
-    "SSH",
-    "Apache"
-  ],
-  "symbol": "DEVOPS",
-  "link": "https://github.com/"
-}
-
   ]
 }
