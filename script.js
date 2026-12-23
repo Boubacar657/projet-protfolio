@@ -1,3 +1,4 @@
+
 "use strict";
 
 /* =========================================================
@@ -87,7 +88,9 @@ async function loadPortfolio() {
         const response = await fetch("data.json");
 
         if (!response.ok) {
-            throw new Error("Impossible de charger data.json.");
+            throw new Error(
+                `Impossible de charger data.json (HTTP ${response.status}).`
+            );
         }
 
         const data = await response.json();
@@ -121,6 +124,7 @@ async function loadPortfolio() {
         projectGrid.innerHTML = projects.map(project => {
 
             const title = escapeHTML(project.title || "Projet informatique");
+
             const description = escapeHTML(
                 project.description || "Présentation du projet."
             );
@@ -182,6 +186,7 @@ async function loadPortfolio() {
 function getFormValue(formData, form, possibleNames) {
 
     for (const fieldName of possibleNames) {
+
         const value = formData.get(fieldName);
 
         if (value && String(value).trim()) {
@@ -201,7 +206,23 @@ function getFormValue(formData, form, possibleNames) {
 }
 
 
-/* 6. ENVOI DE LA NOTIFICATION SMS */
+/* 6. LECTURE SÉCURISÉE DES RÉPONSES JSON */
+
+async function readJSONResponse(response) {
+
+    const responseText = await response.text();
+
+    try {
+        return JSON.parse(responseText);
+    } catch {
+        throw new Error(
+            `Le serveur a renvoyé une réponse illisible (HTTP ${response.status}).`
+        );
+    }
+}
+
+
+/* 7. ENVOI DE LA NOTIFICATION SMS */
 
 async function sendSMS(type, name, message) {
 
@@ -217,17 +238,19 @@ async function sendSMS(type, name, message) {
         })
     });
 
-    const result = await response.json();
+    const result = await readJSONResponse(response);
 
     if (!response.ok || !result.success) {
-        throw new Error(result.message || "Échec de l'envoi SMS.");
+        throw new Error(
+            result.message || `Erreur SMS (HTTP ${response.status}).`
+        );
     }
 
     return result;
 }
 
 
-/* 7. GESTION DES FORMULAIRES */
+/* 8. GESTION DES FORMULAIRES */
 
 function setupForm(formId, statusId, successMessage, smsType = null) {
 
@@ -252,14 +275,16 @@ function setupForm(formId, statusId, successMessage, smsType = null) {
 
         const formData = new FormData(form);
 
-        const accessKey = formData.get("access_key");
+        const accessKey = String(
+            formData.get("access_key") || ""
+        ).trim();
 
         if (
             !accessKey ||
             accessKey === "REMPLACER_PAR_VOTRE_CLE_WEB3FORMS"
         ) {
             status.textContent =
-                "Le formulaire n'est pas encore configuré avec Web3Forms.";
+                "Le formulaire n'est pas configuré avec une clé Web3Forms valide.";
 
             status.style.color = "#f8d78a";
             return;
@@ -275,26 +300,35 @@ function setupForm(formId, statusId, successMessage, smsType = null) {
             }
         }
 
-        status.textContent = "";
+        status.textContent = "Transmission de votre demande en cours...";
         status.style.color = "";
 
         try {
 
             /* ENVOI DE L'EMAIL AVEC WEB3FORMS */
 
-            const response = await fetch(
-                "https://api.web3forms.com/submit",
-                {
-                    method: "POST",
-                    body: formData
-                }
-            );
+            let response;
 
-            const result = await response.json();
+            try {
+                response = await fetch(
+                    "https://api.web3forms.com/submit",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+            } catch (networkError) {
+                throw new Error(
+                    "Impossible de contacter Web3Forms. Vérifiez votre connexion, votre navigateur ou le service Web3Forms."
+                );
+            }
+
+            const result = await readJSONResponse(response);
 
             if (!response.ok || !result.success) {
                 throw new Error(
-                    result.message || "Erreur pendant l'envoi de l'e-mail."
+                    result.message ||
+                    `Web3Forms a refusé la demande (HTTP ${response.status}).`
                 );
             }
 
@@ -320,7 +354,8 @@ function setupForm(formId, statusId, successMessage, smsType = null) {
                         await sendSMS(smsType, name, message);
 
                         status.textContent =
-                            successMessage + " Notification SMS transmise.";
+                            successMessage +
+                            " La notification SMS a été acceptée par le service.";
 
                         status.style.color = "#38d99b";
 
@@ -330,7 +365,8 @@ function setupForm(formId, statusId, successMessage, smsType = null) {
 
                         status.textContent =
                             successMessage +
-                            " Attention : l'e-mail est envoyé, mais la notification SMS a échoué.";
+                            " Attention : l'e-mail est envoyé, mais la notification SMS a échoué : " +
+                            smsError.message;
 
                         status.style.color = "#f8d78a";
                     }
@@ -339,7 +375,7 @@ function setupForm(formId, statusId, successMessage, smsType = null) {
 
                     status.textContent =
                         successMessage +
-                        " SMS non envoyé : nom ou message introuvable dans le formulaire.";
+                        " SMS non envoyé : nom ou message introuvable.";
 
                     status.style.color = "#f8d78a";
                 }
@@ -357,7 +393,8 @@ function setupForm(formId, statusId, successMessage, smsType = null) {
             console.error("Erreur formulaire :", error);
 
             status.textContent =
-                "L'envoi de l'e-mail a échoué. Vérifiez votre connexion et réessayez.";
+                "Échec de l'envoi : " +
+                (error.message || "Erreur inconnue.");
 
             status.style.color = "#ff8585";
 
@@ -377,7 +414,7 @@ function setupForm(formId, statusId, successMessage, smsType = null) {
 }
 
 
-/* 8. FORMULAIRE DE CONTACT */
+/* 9. FORMULAIRE DE CONTACT */
 
 setupForm(
     "contact-form",
@@ -387,7 +424,7 @@ setupForm(
 );
 
 
-/* 9. FORMULAIRE DE DEVIS */
+/* 10. FORMULAIRE DE DEVIS */
 
 setupForm(
     "quote-form",
@@ -397,7 +434,7 @@ setupForm(
 );
 
 
-/* 10. FORMULAIRE DE RENDEZ-VOUS */
+/* 11. FORMULAIRE DE RENDEZ-VOUS */
 
 setupForm(
     "appointment-form",
@@ -406,6 +443,6 @@ setupForm(
 );
 
 
-/* 11. LANCEMENT DU SITE */
+/* 12. LANCEMENT DU SITE */
 
 loadPortfolio();
