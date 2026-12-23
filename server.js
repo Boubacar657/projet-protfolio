@@ -4,9 +4,36 @@ const PORT = process.env.API_PORT || 3000;
 
 const server = http.createServer(async (req, res) => {
     res.setHeader("Content-Type", "application/json; charset=utf-8");
-    res.setHeader("Access-Control-Allow-Origin", "*");
 
-    if (req.method === "GET" && req.url === "/api/health") {
+    // Autoriser les requêtes provenant du site
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+    // Gérer les requêtes de vérification du navigateur
+    if (req.method === "OPTIONS") {
+        res.writeHead(204);
+        return res.end();
+    }
+
+    // Récupérer le chemin sans les paramètres de l'URL
+    let pathname;
+
+    try {
+        pathname = new URL(
+            req.url,
+            `http://${req.headers.host || "localhost"}`
+        ).pathname;
+    } catch (error) {
+        res.writeHead(400);
+        return res.end(JSON.stringify({
+            success: false,
+            message: "Adresse invalide"
+        }));
+    }
+
+    // Vérifier que le serveur fonctionne
+    if (req.method === "GET" && pathname === "/api/health") {
         res.writeHead(200);
         return res.end(JSON.stringify({
             success: true,
@@ -14,7 +41,8 @@ const server = http.createServer(async (req, res) => {
         }));
     }
 
-    if (req.method !== "POST" || req.url !== "/api/sms") {
+    // Vérifier la route SMS
+    if (req.method !== "POST" || pathname !== "/api/sms") {
         res.writeHead(404);
         return res.end(JSON.stringify({
             success: false,
@@ -27,7 +55,8 @@ const server = http.createServer(async (req, res) => {
 
         for await (const chunk of req) {
             body += chunk;
-            if (body.length > 10000) {
+
+            if (Buffer.byteLength(body, "utf8") > 10000) {
                 res.writeHead(413);
                 return res.end(JSON.stringify({
                     success: false,
@@ -36,12 +65,31 @@ const server = http.createServer(async (req, res) => {
             }
         }
 
-        const data = JSON.parse(body);
+        if (!body) {
+            res.writeHead(400);
+            return res.end(JSON.stringify({
+                success: false,
+                message: "Aucune donnée reçue"
+            }));
+        }
 
-        const type = String(data.type || "");
+        let data;
+
+        try {
+            data = JSON.parse(body);
+        } catch (error) {
+            res.writeHead(400);
+            return res.end(JSON.stringify({
+                success: false,
+                message: "Format JSON invalide"
+            }));
+        }
+
+        const type = String(data.type || "").trim();
         const name = String(data.name || "").trim();
         const message = String(data.message || "").trim();
 
+        // Vérifier le type de demande
         if (!["contact", "devis"].includes(type)) {
             res.writeHead(400);
             return res.end(JSON.stringify({
@@ -50,6 +98,7 @@ const server = http.createServer(async (req, res) => {
             }));
         }
 
+        // Vérifier les informations obligatoires
         if (!name || !message) {
             res.writeHead(400);
             return res.end(JSON.stringify({
@@ -58,6 +107,7 @@ const server = http.createServer(async (req, res) => {
             }));
         }
 
+        // Récupérer les variables configurées dans Render
         const key = process.env.TEXTBELT_KEY;
         const phone = process.env.TEXTBELT_PHONE;
 
@@ -69,11 +119,13 @@ const server = http.createServer(async (req, res) => {
             }));
         }
 
+        // Préparer le contenu du SMS
         const smsMessage =
             `BOUBACARIT SERVICES - ${type.toUpperCase()}\n` +
-            `Nom : ${name}\n` +
+            `Nom : ${name.slice(0, 80)}\n` +
             `Message : ${message.slice(0, 250)}`;
 
+        // Envoyer le SMS avec Textbelt
         const response = await fetch("https://textbelt.com/text", {
             method: "POST",
             headers: {
@@ -89,6 +141,8 @@ const server = http.createServer(async (req, res) => {
         const result = await response.json();
 
         if (!response.ok || !result.success) {
+            console.error("Erreur Textbelt :", result.error || "Envoi refusé");
+
             res.writeHead(502);
             return res.end(JSON.stringify({
                 success: false,
@@ -96,10 +150,12 @@ const server = http.createServer(async (req, res) => {
             }));
         }
 
+        // Confirmer que Textbelt a accepté la demande
         res.writeHead(200);
         return res.end(JSON.stringify({
             success: true,
-            message: "Demande SMS transmise"
+            message: "Demande SMS transmise",
+            quotaRemaining: result.quotaRemaining ?? null
         }));
 
     } catch (error) {
