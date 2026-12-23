@@ -1,16 +1,21 @@
-FROM nginx:alpine
+FROM node:22-alpine
 
-# Supprimer la configuration Nginx par défaut
-RUN rm /etc/nginx/conf.d/default.conf
+RUN apk add --no-cache nginx
 
-# Ajouter notre configuration Nginx
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+WORKDIR /app
 
-# Copier les fichiers du site
-COPY . /usr/share/nginx/html
+COPY package.json ./
+RUN npm install --omit=dev
 
-# Port utilisé par Render
+COPY server.js ./
+COPY nginx.conf /etc/nginx/http.d/default.conf
+
+COPY index.html style.css script.js data.json ./
+# Copier les autres ressources du site si nécessaire.
+
+RUN mkdir -p /run/nginx
+
 EXPOSE 10000
 
-# Démarrer Nginx au premier plan
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["sh", "-c", "node /app/server.js & nginx -g 'daemon off;'"]
+
