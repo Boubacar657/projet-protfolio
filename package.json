@@ -1,0 +1,12 @@
+{
+  "name": "boubacarit-services",
+  "version": "1.0.0",
+  "description": "Serveur de notifications SMS pour BOUBACARIT SERVICES",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
