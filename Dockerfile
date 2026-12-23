@@ -1,21 +1,22 @@
+
 FROM node:22-alpine
 
 RUN apk add --no-cache nginx
 
 WORKDIR /app
 
-COPY package.json ./
-RUN npm install --omit=dev
+# Ajouter le serveur Node.js
+COPY server.js /app/server.js
 
-COPY server.js ./
+# Ajouter la configuration Nginx
 COPY nginx.conf /etc/nginx/http.d/default.conf
 
-COPY index.html style.css script.js data.json ./
-# Copier les autres ressources du site si nécessaire.
+# Ajouter les fichiers du site
+COPY index.html style.css script.js data.json /usr/share/nginx/html/
 
 RUN mkdir -p /run/nginx
 
 EXPOSE 10000
 
+# Démarrer Node.js et Nginx
 CMD ["sh", "-c", "node /app/server.js & nginx -g 'daemon off;'"]
-
