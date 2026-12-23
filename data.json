@@ -1,69 +1,72 @@
+
 {
   "profile": {
-    "name": "Boubacar Coulibaly",
-    "intro": "Administrateur Systèmes, Réseaux et DevOps, passionné par les infrastructures informatiques, l'automatisation et les technologies innovantes. Je m'intéresse à la conception, à l'administration et à l'amélioration des environnements informatiques modernes.",
-    "about": "Je suis Boubacar Coulibaly, Administrateur Systèmes, Réseaux et DevOps. Je développe mes compétences dans l'administration des environnements Linux et Windows, la gestion des réseaux, la virtualisation, le Cloud Computing, la cybersécurité et l'automatisation des opérations informatiques. À travers mes projets, je mets en pratique mes connaissances et je cherche continuellement à progresser dans les technologies de l'infrastructure et du DevOps.",
-    "contactText": "Vous êtes une entreprise, un recruteur ou un professionnel et souhaitez échanger autour d'un projet informatique, d'une collaboration ou d'une opportunité professionnelle ? Je serai ravi d'échanger avec vous.",
-    "email": "couli78310@gmail.com"
+    "name": "BOUBACARIT SERVICES",
+    "intro": "Des solutions informatiques fiables pour accompagner les entreprises : support informatique, administration systèmes et réseaux, déploiement et automatisation DevOps.",
+    "contactText": "Vous avez besoin d'une assistance informatique, d'une intervention technique ou d'un accompagnement pour votre infrastructure ? Contactez BOUBACARIT SERVICES pour échanger sur votre projet."
   },
-  "skills": [
-    { "name": "HTML & CSS", "level": 95 },
-    { "name": "JavaScript", "level": 82 },
-    { "name": "Python", "level": 78 },
-    { "name": "Ansible", "level": 75 },
-    { "name": "Jinja2", "level": 70 }
-  ],
   "projects": [
     {
-      "title": "Site vitrine futuriste",
-      "description": "Un site responsive au design néon, pensé pour présenter une marque ou une activité créative.",
-      "technologies": ["HTML", "CSS", "JavaScript"],
-      "symbol": "WEB",
-      "link": "https://github.com/"
+      "title": "Automatisation du déploiement Apache avec Ansible",
+      "description": "Mise en place d'une architecture Ansible comprenant une machine de contrôle et deux serveurs Ubuntu. Création d'un inventaire, connexion SSH, exécution de commandes à distance et déploiement du serveur Web Apache.",
+      "symbol": "Ansible",
+      "technologies": [
+        "Ansible",
+        "Ubuntu",
+        "SSH",
+        "Apache",
+        "YAML"
+      ],
+      "link": ""
     },
     {
-      "title": "Dashboard système",
-      "description": "Une interface de supervision synthétique pour visualiser des informations et indicateurs système.",
-      "technologies": ["HTML", "CSS", "UI"],
+      "title": "Infrastructure virtualisée avec Proxmox",
+      "description": "Travaux pratiques autour de la virtualisation de serveurs Linux et de l'administration d'environnements virtuels dans le cadre de la formation Administrateur Systèmes et DevOps.",
+      "symbol": "Proxmox",
+      "technologies": [
+        "Proxmox",
+        "Linux",
+        "Virtualisation",
+        "Debian"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Initiation à l'Infrastructure as Code",
+      "description": "Découverte de Terraform et mise en pratique de la création et de la gestion de ressources à travers des fichiers de configuration. Utilisation des commandes init, validate, plan, apply et destroy.",
+      "symbol": "IaC",
+      "technologies": [
+        "Terraform",
+        "HCL",
+        "Docker",
+        "Linux"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Administration systèmes et réseaux",
+      "description": "Travaux pratiques d'administration Linux et Windows, gestion des services, configuration réseau, accès SSH et découverte des environnements serveurs.",
       "symbol": "SYS",
-      "link": "https://github.com/"
+      "technologies": [
+        "Windows Server",
+        "Linux",
+        "SSH",
+        "DNS",
+        "DHCP"
+      ],
+      "link": ""
     },
     {
-      "title": "Générateur Ansible",
-      "description": "Un projet d'automatisation qui utilise Python et Jinja2 pour générer des playbooks Ansible à partir de données.",
-      "technologies": ["Python", "Ansible", "Jinja2"],
-      "symbol": "AUT",
-      "link": "https://github.com/"
-    },
-    {
-      "title": "Site vitrine futuriste",
-      "description": "Un site responsive au design néon, pensé pour présenter une marque ou une activité créative.",
-      "technologies": ["HTML", "CSS", "JavaScript"],
-      "symbol": "WEB",
-      "link": "https://github.com/"
+      "title": "Déploiement et support informatique",
+      "description": "Expériences en support informatique de proximité, préparation et déploiement de postes, assistance aux utilisateurs et migration de postes de travail Windows.",
+      "symbol": "IT",
+      "technologies": [
+        "Windows 10",
+        "Windows 11",
+        "Support N1/N2",
+        "Déploiement"
+      ],
+      "link": ""
     }
-    ,
-    {
-      "title": "Site vitrine futuriste",
-      "description": "Un site responsive au design néon, pensé pour présenter une marque ou une activité créative.",
-      "technologies": ["HTML", "CSS", "JavaScript"],
-      "symbol": "WEB",
-      "link": "https://github.com/"
-    }
-    ,
-{
-  "title": "Automatisation du déploiement Apache avec Ansible",
-  "description": "Mise en place d'une infrastructure composée d'un serveur de contrôle Ansible et de deux serveurs Ubuntu. Automatisation de l'installation, de la configuration et du démarrage du service Apache à l'aide de playbooks.",
-  "technologies": [
-    "Ubuntu",
-    "Ansible",
-    "YAML",
-    "SSH",
-    "Apache"
-  ],
-  "symbol": "DEVOPS",
-  "link": "https://github.com/"
-}
-
   ]
 }
