@@ -55,7 +55,6 @@ if (menuToggle && mainNav) {
         );
     });
 
-    // Fermer le menu après un clic sur un lien
     mainNav.querySelectorAll("a").forEach(link => {
         link.addEventListener("click", () => {
             mainNav.classList.remove("open");
@@ -64,7 +63,6 @@ if (menuToggle && mainNav) {
         });
     });
 
-    // Fermer le menu avec la touche Échap
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") {
             mainNav.classList.remove("open");
@@ -89,43 +87,37 @@ async function loadPortfolio() {
         const response = await fetch("data.json");
 
         if (!response.ok) {
-            throw new Error("Impossible de charger le fichier data.json.");
+            throw new Error("Impossible de charger data.json.");
         }
 
         const data = await response.json();
 
-        // Mettre à jour le titre de la page
         if (data.profile?.name) {
             document.title = `${data.profile.name} | BOUBACARIT SERVICES`;
         }
 
-        // Mettre à jour la présentation
         const introElement = document.getElementById("intro");
 
         if (introElement && data.profile?.intro) {
             introElement.textContent = data.profile.intro;
         }
 
-        // Mettre à jour le texte de contact
         const contactText = document.getElementById("contact-text");
 
         if (contactText && data.profile?.contactText) {
             contactText.textContent = data.profile.contactText;
         }
 
-        // Récupérer les projets
         const projects = Array.isArray(data.projects)
             ? data.projects
             : [];
 
         if (projects.length === 0) {
-            projectGrid.innerHTML = `
-                <p>Aucun projet n'est disponible pour le moment.</p>
-            `;
+            projectGrid.innerHTML =
+                "<p>Aucun projet n'est disponible pour le moment.</p>";
             return;
         }
 
-        // Afficher les projets
         projectGrid.innerHTML = projects.map(project => {
 
             const title = escapeHTML(project.title || "Projet informatique");
@@ -143,67 +135,101 @@ async function loadPortfolio() {
                 <span>${escapeHTML(technology)}</span>
             `).join("");
 
-            const projectLink = project.link
-                ? `
-                    <a
-                        class="project-link"
-                        href="${safeURL(project.link)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Voir le projet ↗
-                    </a>
-                `
-                : "";
+            const projectLink = project.link ? `
+                <a class="project-link"
+                   href="${safeURL(project.link)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Voir le projet ↗
+                </a>
+            ` : "";
 
             return `
                 <article class="project-card">
-
                     <div class="project-image">
                         <span class="image-code">${symbol}</span>
                     </div>
 
                     <div class="project-content">
-
                         <h3>${title}</h3>
-
                         <p>${description}</p>
 
                         <div class="project-footer">
-
                             <div class="project-tech">
                                 ${technologiesHTML}
                             </div>
-
                             ${projectLink}
-
                         </div>
-
                     </div>
-
                 </article>
             `;
 
         }).join("");
 
     } catch (error) {
-
         console.error("Erreur de chargement des projets :", error);
 
         projectGrid.innerHTML = `
-            <p>
-                Impossible de charger les projets.
-                Vérifiez que le fichier data.json existe
-                et que son contenu est valide.
-            </p>
+            <p>Impossible de charger les projets.
+            Vérifiez le fichier data.json.</p>
         `;
     }
 }
 
 
-/* 5. GESTION DES FORMULAIRES */
+/* 5. RÉCUPÉRATION DES INFORMATIONS DU FORMULAIRE */
 
-function setupForm(formId, statusId, successMessage) {
+function getFormValue(formData, form, possibleNames) {
+
+    for (const fieldName of possibleNames) {
+        const value = formData.get(fieldName);
+
+        if (value && String(value).trim()) {
+            return String(value).trim();
+        }
+
+        const element = form.querySelector(
+            `[name="${fieldName}"], #${fieldName}`
+        );
+
+        if (element && element.value.trim()) {
+            return element.value.trim();
+        }
+    }
+
+    return "";
+}
+
+
+/* 6. ENVOI DE LA NOTIFICATION SMS */
+
+async function sendSMS(type, name, message) {
+
+    const response = await fetch("/api/sms", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            type,
+            name,
+            message
+        })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+        throw new Error(result.message || "Échec de l'envoi SMS.");
+    }
+
+    return result;
+}
+
+
+/* 7. GESTION DES FORMULAIRES */
+
+function setupForm(formId, statusId, successMessage, smsType = null) {
 
     const form = document.getElementById(formId);
     const status = document.getElementById(statusId);
@@ -221,7 +247,7 @@ function setupForm(formId, statusId, successMessage) {
         );
 
         const originalButtonText = submitButton
-            ? submitButton.textContent
+            ? (submitButton.textContent || submitButton.value)
             : "";
 
         const formData = new FormData(form);
@@ -233,7 +259,7 @@ function setupForm(formId, statusId, successMessage) {
             accessKey === "REMPLACER_PAR_VOTRE_CLE_WEB3FORMS"
         ) {
             status.textContent =
-                "Le formulaire n'est pas encore configuré. La clé Web3Forms doit être renseignée.";
+                "Le formulaire n'est pas encore configuré avec Web3Forms.";
 
             status.style.color = "#f8d78a";
             return;
@@ -241,13 +267,20 @@ function setupForm(formId, statusId, successMessage) {
 
         if (submitButton) {
             submitButton.disabled = true;
-            submitButton.textContent = "Envoi en cours...";
+
+            if (submitButton.tagName === "INPUT") {
+                submitButton.value = "Envoi en cours...";
+            } else {
+                submitButton.textContent = "Envoi en cours...";
+            }
         }
 
         status.textContent = "";
         status.style.color = "";
 
         try {
+
+            /* ENVOI DE L'EMAIL AVEC WEB3FORMS */
 
             const response = await fetch(
                 "https://api.web3forms.com/submit",
@@ -261,12 +294,61 @@ function setupForm(formId, statusId, successMessage) {
 
             if (!response.ok || !result.success) {
                 throw new Error(
-                    result.message || "Une erreur est survenue pendant l'envoi."
+                    result.message || "Erreur pendant l'envoi de l'e-mail."
                 );
             }
 
-            status.textContent = successMessage;
-            status.style.color = "#38d99b";
+            /* ENVOI SMS UNIQUEMENT POUR CONTACT ET DEVIS */
+
+            if (smsType) {
+
+                const name = getFormValue(
+                    formData,
+                    form,
+                    ["name", "quote-name", "contact-name", "fullname"]
+                );
+
+                const message = getFormValue(
+                    formData,
+                    form,
+                    ["message", "quote-message", "contact-message"]
+                );
+
+                if (name && message) {
+
+                    try {
+                        await sendSMS(smsType, name, message);
+
+                        status.textContent =
+                            successMessage + " Notification SMS transmise.";
+
+                        status.style.color = "#38d99b";
+
+                    } catch (smsError) {
+
+                        console.error("Erreur notification SMS :", smsError);
+
+                        status.textContent =
+                            successMessage +
+                            " Attention : l'e-mail est envoyé, mais la notification SMS a échoué.";
+
+                        status.style.color = "#f8d78a";
+                    }
+
+                } else {
+
+                    status.textContent =
+                        successMessage +
+                        " SMS non envoyé : nom ou message introuvable dans le formulaire.";
+
+                    status.style.color = "#f8d78a";
+                }
+
+            } else {
+
+                status.textContent = successMessage;
+                status.style.color = "#38d99b";
+            }
 
             form.reset();
 
@@ -275,7 +357,7 @@ function setupForm(formId, statusId, successMessage) {
             console.error("Erreur formulaire :", error);
 
             status.textContent =
-                "L'envoi a échoué. Vérifiez votre connexion et réessayez.";
+                "L'envoi de l'e-mail a échoué. Vérifiez votre connexion et réessayez.";
 
             status.style.color = "#ff8585";
 
@@ -283,23 +365,39 @@ function setupForm(formId, statusId, successMessage) {
 
             if (submitButton) {
                 submitButton.disabled = false;
-                submitButton.textContent = originalButtonText;
+
+                if (submitButton.tagName === "INPUT") {
+                    submitButton.value = originalButtonText;
+                } else {
+                    submitButton.textContent = originalButtonText;
+                }
             }
         }
     });
 }
 
 
-/* 6. FORMULAIRE DE DEVIS */
+/* 8. FORMULAIRE DE CONTACT */
+
+setupForm(
+    "contact-form",
+    "contact-status",
+    "Votre message a bien été envoyé. Merci pour votre confiance !",
+    "contact"
+);
+
+
+/* 9. FORMULAIRE DE DEVIS */
 
 setupForm(
     "quote-form",
     "quote-status",
-    "Votre demande de devis a bien été envoyée. Merci pour votre confiance !"
+    "Votre demande de devis a bien été envoyée. Merci pour votre confiance !",
+    "devis"
 );
 
 
-/* 7. FORMULAIRE DE RENDEZ-VOUS */
+/* 10. FORMULAIRE DE RENDEZ-VOUS */
 
 setupForm(
     "appointment-form",
@@ -308,6 +406,6 @@ setupForm(
 );
 
 
-/* 8. LANCEMENT DU SITE */
+/* 11. LANCEMENT DU SITE */
 
 loadPortfolio();
