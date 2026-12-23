@@ -1,307 +1,52 @@
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta
-    name="description"
-    content="Portfolio professionnel de Boubacar Coulibaly, Administrateur Systèmes, Réseaux et DevOps. Découvrez ses compétences et ses réalisations."
-  >
-
-  <meta name="author" content="Boubacar Coulibaly">
-
-  <title>Boubacar Coulibaly | Administrateur Systèmes, Réseaux & DevOps</title>
-
-  <link rel="stylesheet" href="style.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
-</head>
-
-<body>
-
-  <div class="background-grid" aria-hidden="true"></div>
-
-  <header class="site-header">
-
-    <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
-      <span class="brand-icon">&lt;/&gt;</span>
-      <span>Mon <b>Portfolio</b></span>
-    </a>
-
-    <nav>
-      <a class="nav-link active" href="#accueil">⌂ <span>Accueil</span></a>
-      <a class="nav-link" href="#apropos">◉ <span>À propos</span></a>
-      <a class="nav-link" href="#projets">▣ <span>Projets</span></a>
-      <a class="nav-link" href="#contact">✉ <span>Contact</span></a>
-    </nav>
-
-    <a class="availability" href="#contact">
-      <span class="pulse"></span>
-      Disponible pour projets
-    </a>
-
-  </header>
-
-  <main>
-
-    <!-- SECTION ACCUEIL -->
-    <section class="hero section" id="accueil">
-
-      <div class="hero-copy">
-
-        <p class="eyebrow">
-          <span class="eyebrow-line"></span>
-          PORTFOLIO • 2026
-        </p>
-
-        <h1>
-          Administrer.<br>
-          <span class="gradient-text">Automatiser.</span><br>
-          Innover.
-        </h1>
-
-        <p class="hero-description" id="intro">
-          Administrateur Systèmes, Réseaux et DevOps, passionné par
-          les infrastructures informatiques, l'automatisation et les
-          technologies innovantes.
-        </p>
-
-        <div class="hero-actions">
-
-          <a class="button button-primary" href="#projets">
-            Découvrir mes projets <span>↗</span>
-          </a>
-
-          <a class="button button-ghost" href="#contact">
-            Me contacter
-          </a>
-
-        </div>
-
-        <div class="hero-stats">
-
-          <div>
-            <strong id="project-count">00</strong>
-            <span>Projets présentés</span>
-          </div>
-
-          <div>
-            <strong id="skill-count">00</strong>
-            <span>Compétences</span>
-          </div>
-
-          <div>
-            <strong>∞</strong>
-            <span>Apprentissage</span>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="hero-visual" aria-label="Illustration technologique">
-
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="orbit orbit-three"></div>
-
-        <div class="core">
-
-          <div class="core-symbol">
-            &lt; <span>/</span> &gt;
-          </div>
-
-          <div class="core-caption">
-            SYSTEMS • NETWORKS • DEVOPS
-          </div>
-
-        </div>
-
-        <span class="floating-tag tag-top">
-          LINUX // WINDOWS
-        </span>
-
-        <span class="floating-tag tag-bottom">
-          AUTOMATION + DevOps
-        </span>
-
-        <span class="visual-dot dot-one"></span>
-        <span class="visual-dot dot-two"></span>
-
-      </div>
-
-    </section>
-
-
-    <!-- SECTION À PROPOS -->
-    <section class="about-panel section" id="apropos">
-
-      <div class="about-text">
-
-        <p class="section-kicker">01 / À PROPOS</p>
-
-        <h2>
-          Administrer.
-          <span class="gradient-text">Innover.</span><br>
-          Automatiser.
-        </h2>
-
-        <p id="about-description">
-          Je suis Boubacar Coulibaly, Administrateur Systèmes,
-          Réseaux et DevOps. Je m'intéresse à la gestion des
-          infrastructures informatiques, à la virtualisation,
-          au Cloud Computing, à la cybersécurité et à
-          l'automatisation des opérations informatiques.
-        </p>
-
-        <div class="skill-tags" id="skill-tags"></div>
-
-      </div>
-
-      <div class="skills-side">
-
-        <p class="section-kicker">ENVIRONNEMENT TECHNIQUE</p>
-
-        <h3>Mes compétences</h3>
-
-        <div id="skills-list" class="skills-list"></div>
-
-      </div>
-
-    </section>
-
-
-    <!-- SECTION PROJETS -->
-    <section class="projects-section section" id="projets">
-
-      <div class="section-heading">
-
-        <div>
-
-          <p class="section-kicker">02 / RÉALISATIONS</p>
-
-          <h2>
-            Mes projets
-            <span class="gradient-text">techniques</span>
-          </h2>
-
-        </div>
-
-        <span class="heading-note">
-          Découvrez mes réalisations <span>↘</span>
-        </span>
-
-      </div>
-
-      <div class="project-grid" id="project-grid">
-
-        <p class="loading">
-          Chargement des projets depuis data.json…
-        </p>
-
-      </div>
-
-    </section>
-
-
-    <!-- SECTION CONTACT -->
-    <section class="contact-panel section" id="contact">
-
-      <div>
-
-        <p class="section-kicker">03 / CONTACT</p>
-
-        <h2>
-          Un projet en tête ?<br>
-          <span class="gradient-text">Échangeons ensemble.</span>
-        </h2>
-
-        <p id="contact-text">
-          Vous souhaitez échanger autour d'un projet informatique,
-          d'une collaboration ou d'une opportunité professionnelle ?
-          N'hésitez pas à me contacter.
-        </p>
-
-      </div>
-
-      <a
-        class="button button-primary"
-        id="email-link"
-        href="mailto:couli78310@gmail.com"
-      >
-        Envoyer un message <span>↗</span>
-      </a>
-
-    </section>
-
-
-    <!-- FORMULAIRE DE CONTACT -->
-    <form action="https://api.web3forms.com/submit" method="POST">
-
-      <input
-        type="hidden"
-        name="access_key"
-        value="ec16d390-ee28-4a41-8e70-cf682c67f2a7"
-      >
-
-      <input
-        type="text"
-        name="name"
-        placeholder="Votre nom"
-        required
-      >
-
-      <input
-        type="email"
-        name="email"
-        placeholder="Votre adresse e-mail"
-        required
-      >
-
-      <textarea
-        name="message"
-        placeholder="Votre message"
-        required
-      ></textarea>
-
-      <button type="submit">
-        Envoyer le message
-      </button>
-
-    </form>
-
-  </main>
-
-
-  <!-- PIED DE PAGE -->
-  <footer>
-
-    <a class="brand footer-brand" href="#accueil">
-      <span class="brand-icon">&lt;/&gt;</span>
-      Mon <b>Portfolio</b>
-    </a>
-
-    <span>
-      © <span id="year"></span>
-      • Boubacar Coulibaly – Portfolio professionnel.
-    </span>
-
-    <a class="back-top" href="#accueil">
-      Retour en haut ↑
-    </a>
-
-  </footer>
-
-
-  <script src="script.js"></script>
-
-</body>
-</html>
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Boubacar Coulibaly — assistance informatique, systèmes, réseaux et DevOps.">
+<meta name="author" content="Boubacar Coulibaly"><meta name="theme-color" content="#070b18">
+<title>Boubacar Coulibaly | IT Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<header class="header"><a class="brand" href="#accueil"><b>&lt;/&gt;</b><span>BOUBACAR<small>IT SERVICES</small></span></a>
+<button id="menu-toggle" aria-label="Ouvrir le menu">☰</button><nav id="nav">
+<a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#expertises">Expertises</a><a href="#projets">Réalisations</a><a href="#devis">Devis gratuit</a><a href="#rendez-vous">Rendez-vous</a></nav>
+<a class="head-cta" href="#contact">Me contacter ↗</a></header>
+<main>
+<section class="hero wrap" id="accueil"><div><p class="eyebrow">● ASSISTANCE INFORMATIQUE • SYSTÈMES • DEVOPS</p>
+<p class="pretitle">Votre environnement informatique, mieux accompagné.</p>
+<h1>Des systèmes fiables.<br><em>Un support efficace.</em></h1>
+<p class="lead">J’accompagne les professionnels dans l’installation, l’administration et l’amélioration de leurs environnements informatiques : postes de travail, serveurs, réseaux et automatisation.</p>
+<div class="actions"><a class="btn primary" href="#devis">Demander un devis gratuit ↗</a><a class="btn secondary" href="#services">Découvrir les services</a></div>
+<p class="trust">✓ Échange initial sans frais　•　Proposition adaptée à votre besoin</p></div>
+<div class="visual"><div class="terminal"><small>●　●　● <span>IT / OPERATIONS</span></small><p>ENVIRONNEMENT INFORMATIQUE</p><strong>&lt;/&gt;</strong><b>SUPPORT · INFRASTRUCTURE · AUTOMATION</b><label>● Approche méthodique & suivi clair</label></div><i class="chip c1">WINDOWS / LINUX</i><i class="chip c2">NETWORK & DEVOPS</i></div></section>
+<section class="quick wrap"><article>⌘ <div><b>Support informatique</b><small>Diagnostic et assistance</small></div></article><article>▤ <div><b>Systèmes & serveurs</b><small>Installation et administration</small></div></article><article>⌁ <div><b>Réseaux</b><small>Configuration et dépannage</small></div></article><article>⟳ <div><b>Automatisation</b><small>Ansible et pratiques DevOps</small></div></article></section>
+<section class="wrap block" id="services"><p class="kicker">01 / ACCOMPAGNEMENT</p><div class="heading"><h2>Des services informatiques<br><em>adaptés à vos besoins.</em></h2><p>Un besoin ponctuel ou un projet à préparer ? Décrivons ensemble le contexte et la solution la plus adaptée.</p></div>
+<div class="cards">
+<article><i>01</i><b>⌨</b><h3>Assistance & Helpdesk</h3><p>Diagnostic, assistance utilisateurs, configuration de postes et accompagnement de proximité.</p><ul><li>Windows 10 / 11</li><li>Comptes et accès utilisateurs</li><li>Support matériel et logiciel</li></ul><a href="#devis">Demander une intervention ↗</a></article>
+<article><i>02</i><b>▣</b><h3>Systèmes & serveurs</h3><p>Accompagnement pour installer, configurer et maintenir vos environnements systèmes.</p><ul><li>Linux et Windows Server</li><li>Active Directory</li><li>Sauvegarde et restauration</li></ul><a href="#devis">Étudier mon besoin ↗</a></article>
+<article><i>03</i><b>⌁</b><h3>Réseaux informatiques</h3><p>Préparation et amélioration d'une infrastructure réseau.</p><ul><li>Adressage IP, DHCP / DNS</li><li>Switches et VLAN</li><li>Diagnostic de connectivité</li></ul><a href="#devis">Parler de mon réseau ↗</a></article>
+<article><i>04</i><b>⟳</b><h3>Automatisation & DevOps</h3><p>Automatisation des opérations répétables et documentées.</p><ul><li>Ansible et playbooks</li><li>Git et gestion de versions</li><li>Docker et déploiement</li></ul><a href="#devis">Décrire mon projet ↗</a></article>
+<article><i>05</i><b>▧</b><h3>Virtualisation & Cloud</h3><p>Accompagnement sur les environnements virtualisés et les premiers besoins d'infrastructure.</p><ul><li>Proxmox et VMware</li><li>Machines virtuelles</li><li>Notions Cloud</li></ul><a href="#devis">Échanger sur mon projet ↗</a></article>
+<article><i>06</i><b>◈</b><h3>Conseil & documentation</h3><p>Clarification d'un besoin, préparation d'une intervention et rédaction de procédures.</p><ul><li>État des lieux technique</li><li>Conseils d'organisation</li><li>Documentation</li></ul><a href="#rendez-vous">Prendre rendez-vous ↗</a></article></div></section>
+<section class="band" id="expertises"><div class="wrap expertise"><div><p class="kicker">02 / ENVIRONNEMENT TECHNIQUE</p><h2>Des outils au service<br>de votre <em>infrastructure.</em></h2><p>Les interventions sont définies selon le périmètre, la complexité et les besoins réels de votre organisation.</p></div>
+<div class="tags"><span>Windows 10 / 11</span><span>Windows Server</span><span>Debian / Ubuntu</span><span>Active Directory</span><span>TCP/IP</span><span>VLAN</span><span>Fortinet</span><span>Ansible</span><span>Terraform</span><span>Git</span><span>Docker</span><span>Proxmox</span><span>VMware</span><span>PowerShell</span><span>Python</span><span>GLPI</span></div></div></section>
+<section class="wrap block" id="projets"><p class="kicker">03 / RÉALISATIONS</p><div class="heading"><h2>Projets & mises en pratique</h2><p>Des exemples de travaux et de compétences mis en pratique, présentés avec leur périmètre réel.</p></div><div class="projects" id="project-grid">Chargement des réalisations…</div></section>
+<section class="band"><div class="wrap"><p class="kicker">04 / MÉTHODE DE TRAVAIL</p><h2>Un accompagnement <em>en 4 étapes.</em></h2><div class="steps"><article><b>01</b><h3>Échange</h3><p>Vous décrivez votre besoin, votre environnement et vos contraintes.</p></article><article><b>02</b><h3>Diagnostic</h3><p>Nous précisons le périmètre et les priorités.</p></article><article><b>03</b><h3>Devis</h3><p>Vous recevez une proposition claire, gratuite et sans engagement.</p></article><article><b>04</b><h3>Intervention</h3><p>Après validation, nous convenons des modalités et du calendrier.</p></article></div></div></section>
+<section class="wrap block form-layout" id="devis"><div><p class="kicker">05 / DEVIS GRATUIT</p><h2>Parlons de votre besoin.<br><em>Sans engagement.</em></h2><p>Décrivez votre demande. Je reviendrai vers vous pour préciser le périmètre et préparer une proposition adaptée.</p><ul class="checks"><li>Gratuit et sans engagement</li><li>Aucun paiement demandé à cette étape</li><li>Réponse après étude de votre demande</li></ul></div>
+<form id="quote-form" class="form"><input type="hidden" name="access_key" value="ec16d390-ee28-4a41-8e70-cf682c67f2a7"><input type="hidden" name="subject" value="Nouvelle demande de devis - Boubacar IT Services"><input type="hidden" name="from_name" value="Plateforme Boubacar IT Services"><input class="hp" name="botcheck" tabindex="-1" autocomplete="off">
+<h3>DEMANDE DE DEVIS <small>Formulaire gratuit</small></h3><div class="fields">
+<label>Nom et prénom<input name="name" placeholder="Votre nom" required></label><label>Entreprise<input name="company" placeholder="Nom de l'entreprise"></label>
+<label>E-mail professionnel<input type="email" name="email" placeholder="vous@entreprise.fr" required></label><label>Téléphone<input type="tel" name="phone" placeholder="Votre numéro"></label>
+<label class="wide">Service souhaité<select name="service" required><option value="">Sélectionnez un service</option><option>Assistance informatique / Helpdesk</option><option>Systèmes et serveurs</option><option>Réseaux informatiques</option><option>Automatisation / DevOps</option><option>Virtualisation / Cloud</option><option>Conseil / Documentation</option><option>Autre demande</option></select></label>
+<label class="wide">Décrivez votre besoin<textarea name="message" rows="5" placeholder="Contexte, équipement concerné, objectif, délai…" required></textarea></label></div>
+<label class="consent"><input type="checkbox" required> J'accepte que mes informations soient utilisées pour traiter ma demande.</label><button class="btn primary" type="submit">Envoyer ma demande ↗</button><p class="feedback" id="quote-feedback" aria-live="polite"></p><small class="legal">N'envoyez aucun mot de passe ni donnée confidentielle dans ce formulaire.</small></form></section>
+<section class="band" id="rendez-vous"><div class="wrap booking"><div><p class="kicker">06 / RENDEZ-VOUS</p><h2>Réservons un temps<br><em>pour échanger.</em></h2><p>Proposez une date et un créneau. Votre demande sera confirmée après vérification de mes disponibilités.</p><aside>La réservation n'est pas automatique : vous recevrez une confirmation par e-mail ou téléphone.</aside></div>
+<form id="booking-form" class="form"><input type="hidden" name="access_key" value="ec16d390-ee28-4a41-8e70-cf682c67f2a7"><input type="hidden" name="subject" value="Demande de rendez-vous - Boubacar IT Services"><input type="hidden" name="from_name" value="Plateforme Boubacar IT Services"><input class="hp" name="botcheck" tabindex="-1" autocomplete="off"><h3>PROPOSER UN RENDEZ-VOUS</h3><div class="fields">
+<label>Nom<input name="name" placeholder="Votre nom" required></label><label>E-mail<input type="email" name="email" placeholder="vous@entreprise.fr" required></label>
+<label>Date souhaitée<input type="date" name="preferred_date" id="preferred-date" required></label><label>Créneau<select name="preferred_time" required><option value="">Choisir</option><option>09h00 – 10h00</option><option>10h00 – 11h00</option><option>11h00 – 12h00</option><option>14h00 – 15h00</option><option>15h00 – 16h00</option><option>16h00 – 17h00</option></select></label>
+<label class="wide">Sujet de l'échange<textarea name="message" rows="3" placeholder="Sujet du rendez-vous" required></textarea></label></div><label class="consent"><input type="checkbox" required> J'accepte d'être recontacté pour confirmer ce rendez-vous.</label><button class="btn primary" type="submit">Envoyer ma demande ↗</button><p class="feedback" id="booking-feedback" aria-live="polite"></p></form></div></section>
+<section class="wrap payment"><div class="pay-icon">◈</div><div><p class="kicker">PAIEMENT & ACOMPTE</p><h2>Un règlement clair et sécurisé.</h2><p>Le paiement intervient uniquement après échange, acceptation du devis et accord sur les conditions. Un acompte pourra être demandé s'il est prévu dans le devis.</p></div><div class="pay-steps"><span>1. Devis accepté</span><span>2. Conditions confirmées</span><span>3. Lien de paiement sécurisé transmis</span></div><small class="warning">Le paiement en ligne n'est pas encore activé. Aucun paiement ne peut être effectué depuis cette page pour le moment.</small></section>
+<section class="wrap contact" id="contact"><div><p class="kicker">07 / CONTACT DIRECT</p><h2>Un interlocuteur<br><em>à votre écoute.</em></h2><p>Pour une question, une demande d'information ou une opportunité de collaboration, contactez-moi directement.</p></div><div class="contact-links"><a href="mailto:c.boubacar@devops.com"><span>✉</span><div><small>E-MAIL</small><b>c.boubacar@devops.com</b></div>↗</a><a href="tel:+33753944121"><span>☎</span><div><small>TÉLÉPHONE</small><b>07-53-94-41-21</b></div>↗</a></div></section>
+</main><footer class="footer"><a class="brand" href="#accueil"><b>&lt;/&gt;</b><span>BOUBACAR<small>IT SERVICES</small></span></a><span>© <i id="year"></i> Boubacar Coulibaly. Tous droits réservés.</span><a href="#accueil">Retour en haut ↑</a></footer>
+<script src="script.js"></script></body></html>
