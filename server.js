@@ -1,11 +1,12 @@
+
 const http = require("node:http");
 
-const PORT = process.env.API_PORT || 3000;
+const PORT = process.env.PORT || process.env.API_PORT || 3000;
 
 const server = http.createServer(async (req, res) => {
     res.setHeader("Content-Type", "application/json; charset=utf-8");
 
-    // Autoriser les requêtes provenant du site
+    // Autoriser les requêtes provenant du Portfolio
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
@@ -16,7 +17,7 @@ const server = http.createServer(async (req, res) => {
         return res.end();
     }
 
-    // Récupérer le chemin sans les paramètres de l'URL
+    // Récupérer le chemin demandé
     let pathname;
 
     try {
@@ -51,6 +52,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     try {
+        // Lire les données envoyées par le formulaire
         let body = "";
 
         for await (const chunk of req) {
@@ -73,6 +75,7 @@ const server = http.createServer(async (req, res) => {
             }));
         }
 
+        // Convertir les données JSON
         let data;
 
         try {
@@ -107,11 +110,13 @@ const server = http.createServer(async (req, res) => {
             }));
         }
 
-        // Récupérer les variables configurées dans Render
+        // Récupérer les variables sécurisées dans Render
         const key = process.env.TEXTBELT_KEY;
         const phone = process.env.TEXTBELT_PHONE;
 
         if (!key || !phone) {
+            console.error("Configuration Textbelt manquante");
+
             res.writeHead(503);
             return res.end(JSON.stringify({
                 success: false,
@@ -119,47 +124,76 @@ const server = http.createServer(async (req, res) => {
             }));
         }
 
-        // Préparer le contenu du SMS
+        // Préparer le SMS
         const smsMessage =
             `BOUBACARIT SERVICES - ${type.toUpperCase()}\n` +
             `Nom : ${name.slice(0, 80)}\n` +
             `Message : ${message.slice(0, 250)}`;
 
+        // Préparer les données pour Textbelt
+        const params = new URLSearchParams({
+            phone: phone,
+            message: smsMessage,
+            key: key
+        });
+
         // Envoyer le SMS avec Textbelt
         const response = await fetch("https://textbelt.com/text", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/x-www-form-urlencoded"
             },
-            body: JSON.stringify({
-                phone,
-                message: smsMessage,
-                key
-            })
+            body: params.toString(),
+            signal: AbortSignal.timeout(15000)
         });
 
-        const result = await response.json();
+        // Lire la réponse de Textbelt
+        const responseText = await response.text();
 
-        if (!response.ok || !result.success) {
-            console.error("Erreur Textbelt :", result.error || "Envoi refusé");
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch (error) {
+            console.error("Réponse Textbelt invalide :", response.status);
 
             res.writeHead(502);
             return res.end(JSON.stringify({
                 success: false,
-                message: "Textbelt n'a pas accepté le SMS"
+                message: "Réponse invalide du service SMS"
             }));
         }
 
-        // Confirmer que Textbelt a accepté la demande
+        // Afficher le diagnostic dans les logs Render
+        console.log("Réponse Textbelt :", {
+            httpStatus: response.status,
+            success: result.success,
+            error: result.error || null,
+            quotaRemaining: result.quotaRemaining ?? null
+        });
+
+        // Vérifier si Textbelt accepte le SMS
+        if (!response.ok || result.success !== true) {
+            res.writeHead(502);
+            return res.end(JSON.stringify({
+                success: false,
+                message: "Textbelt n'a pas accepté le SMS",
+                reason: result.error || "Erreur inconnue",
+                quotaRemaining: result.quotaRemaining ?? null
+            }));
+        }
+
+        // Confirmer la transmission du SMS
         res.writeHead(200);
         return res.end(JSON.stringify({
             success: true,
-            message: "Demande SMS transmise",
-            quotaRemaining: result.quotaRemaining ?? null
+            message: "Demande SMS transmise avec succès",
+            quotaRemaining: result.quotaRemaining ?? null,
+            textId: result.textId ?? null
         }));
 
     } catch (error) {
-        console.error("Erreur serveur :", error);
+        console.error("Erreur serveur :", error.message);
 
         res.writeHead(500);
         return res.end(JSON.stringify({
@@ -169,6 +203,7 @@ const server = http.createServer(async (req, res) => {
     }
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-    console.log(`Serveur SMS démarré sur le port ${PORT}`);
+// Démarrer le serveur pour Render
+server.listen(PORT, "0.0.0.0", () => {
+    console.log(`Serveur SMS BOUBACARIT SERVICES démarré sur le port ${PORT}`);
 });
