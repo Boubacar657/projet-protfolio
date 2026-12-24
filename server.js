@@ -1,4 +1,3 @@
-
 const http = require("node:http");
 
 // Node.js utilise le port 3000.
