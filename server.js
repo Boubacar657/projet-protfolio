@@ -1,7 +1,9 @@
 
 const http = require("node:http");
 
-const PORT = process.env.PORT || process.env.API_PORT || 3000;
+// Node.js utilise le port 3000.
+// Nginx utilise le port 10000.
+const PORT = process.env.API_PORT || 3000;
 
 const server = http.createServer(async (req, res) => {
     res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -174,6 +176,8 @@ const server = http.createServer(async (req, res) => {
 
         // Vérifier si Textbelt accepte le SMS
         if (!response.ok || result.success !== true) {
+            console.error("Erreur Textbelt :", result.error || "Erreur inconnue");
+
             res.writeHead(502);
             return res.end(JSON.stringify({
                 success: false,
@@ -203,7 +207,7 @@ const server = http.createServer(async (req, res) => {
     }
 });
 
-// Démarrer le serveur pour Render
-server.listen(PORT, "0.0.0.0", () => {
+// Démarrer Node.js uniquement sur le port API 3000
+server.listen(PORT, "127.0.0.1", () => {
     console.log(`Serveur SMS BOUBACARIT SERVICES démarré sur le port ${PORT}`);
 });
